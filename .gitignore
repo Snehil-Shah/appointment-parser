@@ -1,0 +1,6 @@
+# Virtual environments & cache artifacts
+__pycache__/
+venv/
+
+# Environment variable files
+.env
