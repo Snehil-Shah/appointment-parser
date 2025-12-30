@@ -6,6 +6,10 @@ A backend service that parses natural language or document-based appointment req
 
 ![Demo](.assets/recording.gif)
 
+> [!NOTE]
+> **The service is deployed on render at: https://appointment-parser-4b89.onrender.com**
+> Render's free tier spins down the server on inactivity so be patient with the cold starts.
+
 ## Usage
 
 ### Run locally
