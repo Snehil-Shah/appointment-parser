@@ -16,6 +16,7 @@ from typing import Optional
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, File, Form, UploadFile, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from google import genai
@@ -174,9 +175,9 @@ async def parse_appointment(
         # ---------------------------------------------------------------------
         # Build Gemini Input
         # ---------------------------------------------------------------------
-        if file:
-            image_bytes = await file.read()
+        image_bytes = await file.read() if file else None
 
+        if file and image_bytes:
             contents = [
                 prompt,
                 types.Part.from_bytes(
@@ -184,8 +185,13 @@ async def parse_appointment(
                     mime_type=file.content_type,
                 ),
             ]
-        else:
+        elif text:
             contents = f"{prompt}\n\nAppointment Request:\n{text}"
+        else:
+            raise HTTPException(
+                status_code=400,
+                detail="Either text or image file must be provided",
+            )
 
         # ---------------------------------------------------------------------
         # Call Gemini
@@ -240,3 +246,40 @@ async def parse_appointment(
         },
         "status": "ok",
     }
+
+# -----------------------------------------------------------------------------
+# API test interface
+# -----------------------------------------------------------------------------
+
+@app.get("/", response_class=HTMLResponse)
+async def root():
+    """
+    Simple HTML interface to test the appointment parser API.
+    """
+    return """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Appointment Parser</title>
+    </head>
+    <body>
+        <h2>Appointment Parser API</h2>
+
+        <form action="/parse-appointment" method="post" enctype="multipart/form-data">
+            <label>Appointment Text:</label><br>
+            <textarea name="text" rows="4" cols="50"
+                placeholder="Book dentist next Friday at 3pm"></textarea>
+            <br><br>
+
+            <label>Upload Image (optional):</label><br>
+            <input type="file" name="file" accept="image/*">
+            <br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <p>The response will be shown as raw JSON.</p>
+    </body>
+    </html>
+    """
+

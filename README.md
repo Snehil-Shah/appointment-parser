@@ -6,6 +6,12 @@ A backend service that parses natural language or document-based appointment req
 
 ![Demo](.assets/recording.gif)
 
+> [!NOTE]
+> 
+> **The service is deployed on render at: https://appointment-parser-4b89.onrender.com**
+> 
+> Render's free tier spins down the server on inactivity, so be patient with the cold starts.
+
 ## Usage
 
 ### Run locally
@@ -27,6 +33,8 @@ ngrok http 8000
 Use the generated public URL to access the API remotely.
 
 ## API Reference
+
+The root path exposes a simple interface to test the API.
 
 ### POST /parse-appointment
 
@@ -64,4 +72,4 @@ FastAPI automatically generates interactive OpenAPI documentation.
 - Swagger UI: `/docs`
 - OpenAPI JSON: `/openapi.json`
 
-These can be used to explore request/response schemas and try the API directly in the browser.
+You can also use the test form at `/` to test the API with sample inputs.
