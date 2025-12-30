@@ -263,7 +263,7 @@ async def root():
         <title>Appointment Parser</title>
     </head>
     <body>
-        <h2>Test Appointment Parser</h2>
+        <h2>Appointment Parser API</h2>
 
         <form action="/parse-appointment" method="post" enctype="multipart/form-data">
             <label>Appointment Text:</label><br>
